@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtaGlkZGVuPSJ0cnVlIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhiMTkzNCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTIgMTggNS0xNSAxNCAyLTUgMTV6TTIxIDVsMiAxMy02LTEiLz48L3N2Zz4=">
+<title>席签 | 会议桌牌批量制作，A4 对折姓名牌打印</title>
+<meta name="description" content="粘贴最多 6 个姓名，预览正反向折叠桌牌，打印或另存 A4 PDF。无须注册，在浏览器本机处理。">
+<style>:root{--accent:#8b1934;--dark:#67112b;--paper:#f5f1ec}
+*{box-sizing:border-box}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#121a28;--gap:clamp(18px,2.5vw,42px);--rule:#d5dce6}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--paper);min-width:300px}
+header,.row,.topline,.tools,.brand,.pages{display:flex;align-items:center}
+header{height:clamp(64px,8.5vh,87px);background:white;color:var(--accent);border-bottom:1px solid var(--rule);padding:0 var(--gap);justify-content:space-between;gap:10px}
+.brand{gap:13px}.brand svg{width:1.32em;height:1.32em}.brand{font-size:clamp(24px,2vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+h2{font-size:clamp(24px,2.15vw,36px);color:var(--dark);letter-spacing:-.025em}h3{font-size:1.12em}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.45em;border:1px solid currentColor;border-radius:8px;background:#fff;color:var(--accent);font-weight:650;min-height:44px;padding:.52em 1em;cursor:pointer;line-height:1.25;text-decoration:none}
+button:hover:enabled{box-shadow:inset 0 0 0 50px #7584a612;filter:brightness(.96)}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:default}
+button.main{border:1px solid var(--accent);background:var(--accent);color:white;min-height:50px}
+button.plain{border:0;background:none;padding:.4em;color:inherit}
+button svg{width:1.24em;height:1.24em}svg{flex-shrink:0}
+input,textarea,select{width:100%;min-width:0;background:white;border:1px solid #a9b4c4;border-radius:7px;padding:10px 12px;font-size:16px;line-height:1.58}
+input,select{height:46px} textarea{display:block;resize:vertical;max-height:54vh;min-height:74px}
+textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 38%, white);outline-offset:2px}
+label,.lbl{display:block;font-size:1.09rem;font-weight:700;margin-bottom:7px}
+main{display:grid;grid-template-columns:clamp(348px,33.5vw,555px) minmax(0,1fr);min-height:calc(100dvh - clamp(64px,8.5vh,87px))}
+aside{min-width:0;padding:var(--gap);display:flex;flex-direction:column;gap:clamp(17px,2.65vh,29px);background:white;border-right:1px solid var(--rule)}
+section#result{min-width:0;padding:var(--gap)}
+.row{gap:16px}.row>*{flex:1;min-width:0}.row button{min-height:49px}
+.tools{gap:12px;flex-wrap:wrap}.tools button{font-size:.94em}
+.topline{justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.35rem}
+.muted,small{font-size:.91rem;color:#536379;line-height:1.55;overflow-wrap:anywhere}
+.hint{font-size:.9rem;margin-top:8px;color:#4e5d70}
+.warn{color:#a53121;background:#fff0ec;padding:10px 14px;border-radius:7px;overflow-wrap:anywhere}
+.warn:empty,[hidden]{display:none!important}
+.tablebox{overflow:auto;border:1px solid #d8dee7;background:white;border-radius:9px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.8em 1em;line-height:1.43;overflow-wrap:anywhere}
+th{font-weight:700;color:var(--dark);background:#e6ebf3}tr+tr td{border-top:1px solid #dbe1ea}
+.pages{gap:1em;justify-content:center;margin:1.2em auto}.pages strong{font-size:1.22em;font-variant-numeric:tabular-nums}
+.pages button{border-radius:12px;border-color:#acbec1;color:var(--dark);width:44px;font-size:1.45em;padding:0}
+dialog{border:0;width:min(94vw,530px);max-height:90dvh;border-radius:15px;color:var(--dark);padding:26px;box-shadow:0 20px 70px #10203e35}
+dialog::backdrop{background:#0d1c36a8}dialog p{line-height:1.75;margin:14px 0;color:#35435b}
+dialog h2{font-size:1.4rem}dialog button.main{width:100%;margin-top:10px}
+#message{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:9px;max-width:92vw;width:max-content;background:#122345;color:white;padding:.76em 1.2em;z-index:5;overflow-wrap:anywhere}
+.howlink{color:var(--accent);font-weight:650}
+@media(min-width:1500px){body{font-size:18px}input,textarea,select{font-size:18px}}
+@media(max-width:940px){:root{--gap:19px}main{grid-template-columns:314px minmax(0,1fr)}.row{gap:10px}button{padding:.55em .8em}td,th{padding:.68em}}
+@media(max-width:760px){:root{--gap:18px}header{height:62px}.brand{font-size:22px;gap:8px}#help{font-size:.91em}main{display:block;min-height:0}aside{border:0;border-bottom:1px solid var(--rule);gap:16px}#result{padding-bottom:calc(2em + env(safe-area-inset-bottom))!important}.topline{margin-bottom:1em}.topline button{font-size:14px}h2{font-size:23px}label{font-size:1rem}button{font-size:16px}td,th{padding:.7em .56em;font-size:14px}}
+@media(max-width:360px){:root{--gap:13px}.brand{font-size:20px}.tools{gap:7px}.tools button{font-size:13px}button{padding:.55em .7em}h2{font-size:21px}}
+@media print{header,#message,dialog,.noprint{display:none!important}}
+
+
+#result{display:flex;align-items:center;flex-direction:column}
+.topline{width:100%;margin-bottom:12px}
+#paper{width:min(100%,max(295px,46vh),505px)}
+.sheet{width:100%;aspect-ratio:210/297;background:white;box-shadow:0 3px 14px #38241725;container-type:inline-size;display:grid;grid-template-rows:1fr 1fr;gap:5.714286%;padding:0;position:relative}
+.ticket{position:absolute;left:5.238095%;width:89.52381%;height:44.44444%;display:grid;grid-template-rows:1fr 1fr;border:1px solid var(--card);color:var(--card);--card:#851a31;font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif}
+.ticket:first-child{top:4.0404%}.ticket:nth-child(2){top:51.51515%}
+.face{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.3cqw;white-space:nowrap;line-height:1.15;min-height:0}
+.face:first-child{transform:rotate(180deg);border-top:1px dashed #9b9b9b}
+.face strong{font-weight:750}.face span{font-weight:600}
+.sheet.blue .ticket{--card:#143665;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.sheet.ink .ticket{--card:#191d25;border-color:#bfc1c5;border-style:dotted}
+#importList{margin-top:10px;font-size:.92em}
+#sheets{display:none}.pages{margin-bottom:0}
+@media(max-width:760px){#names{height:116px}#paper{width:min(100%,415px)}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{width:210mm;margin:0;background:white}main{display:none!important}
+ #sheets{display:block}.sheet{height:297mm;width:210mm;box-shadow:none;break-inside:avoid;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sheet:last-child{break-after:auto}.ticket{border-width:.28mm}.face:first-child{border-top-width:.22mm}
+ body.justOne .sheet:not(.current){display:none}body.justOne .current{break-after:auto}
+}
+</style><link rel="canonical" href="https://jn-growth.github.io/tentcard-print/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="席签 · 会议桌牌批量制作，A4 对折姓名牌打印">
+<meta property="og:description" content="粘贴最多 6 个姓名，预览正反向折叠桌牌，打印或另存 A4 PDF。">
+<meta property="og:image" content="https://jn-growth.github.io/tentcard-print/preview.png">
+<meta property="og:url" content="https://jn-growth.github.io/tentcard-print/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"席签","url":"https://jn-growth.github.io/tentcard-print/","description":"粘贴最多 6 个姓名，预览正反向折叠桌牌，打印或另存 A4 PDF。","inLanguage":"zh-CN","isAccessibleForFree":true,"operatingSystem":"Any","applicationCategory":"UtilitiesApplication"}</script></head>
+<body><header><h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 18 5-15 14 2-5 15zM21 5l2 13-6-1"/></svg>席签</h1><button class="plain" id="help">使用说明</button></header>
+<main>
+<aside>
+<div><label for="names">嘉宾名单</label><textarea id="names" rows="6" maxlength="30000" placeholder="每行一位嘉宾" spellcheck="false">林知夏
+沈远
+顾清
+梁牧
+何婉
+许澄</textarea>
+<p class="hint">每行一人，最多 6 位。</p>
+</div>
+<div><label for="event">活动名称</label><input id="event" maxlength="40" value="读书分享会" placeholder="可留空"></div>
+<div><label for="size">字号</label><select id="size"><option value="24">大（约 68 pt）</option><option value="19">中（约 54 pt）</option><option value="15">小（约 43 pt）</option></select></div>
+
+<p class="warn" role="alert" id="error"></p>
+<button class="main" id="print">打印桌牌</button>
+
+<p class="muted">A4 纵向，单面打印。关闭页眉页脚，缩放设为 100%。</p>
+</aside>
+<section id="result"><div class="topline"><h2>A4 预览</h2><small id="count"></small></div>
+<div id="paper"></div>
+<div class="pages"><button id="prev" aria-label="上一页">‹</button><strong id="page" aria-live="polite"></strong><button id="next" aria-label="下一页">›</button></div>
+</section></main><footer class="noprint" style="padding:22px var(--gap) 34px;background:white;border-top:1px solid var(--rule)">
+ <div style="max-width:900px;margin:auto"><h2 style="font-size:1.18rem">怎样用一张 A4 纸做两张对折桌牌？</h2><p style="line-height:1.8;margin:.7em 0;color:#435471">每行粘贴一个名字。选择 A4 纵向、单面、100% 缩放，关闭页眉页脚，剪下两张桌牌后沿虚线对折。每张展开约 188 × 132 毫米。预览里上半部分倒置，折好后两边都能读。</p>
+ <div class="tools"><button id="copyPublic">复制工具网址</button><a class="howlink" rel="noopener noreferrer" target="_blank" href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE">反馈需求 ↗</a></div>
+ <p class="hint">分享链接不含输入内容。GitHub 反馈公开可见，请勿附带个人信息。</p><input id="linkFallback" aria-label="工具网址" readonly hidden value="https://jn-growth.github.io/tentcard-print/"></div></footer><div id="sheets" aria-hidden="true"></div>
+
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">席签 · 使用说明</h2><p>名单每行一人。活动名称可留空，长姓名会自动缩小。请先在预览中检查姓名、顺序和当前电脑的中文字体。</p><p>点击打印桌牌，选择 A4 纵向，边距设为无，关闭页眉页脚。先按实际大小 100% 单面试印一张，也可选择另存为 PDF。</p><p>一张 A4 最多印两个桌牌，每个展开约 188 × 132 毫米。沿外框裁切，顺中间虚线对折，文字朝外。上半部分倒置是为了折后两边都能读。建议用厚纸。</p>
+<p>本机处理，关闭或刷新页面会清空当前输入。需要保留结果请先导出或记录。</p>
+<p class="hint" id="contribute" hidden><a class="howlink" href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE" target="_blank" rel="noopener noreferrer">在 GitHub 反馈需求 ↗</a>　反馈将公开，请勿附上真实名单、图片或联系方式。</p><button class="main" id="closeHelp">知道了</button></dialog>
+<div id="message" hidden role="status"></div><noscript>请启用 JavaScript 后使用。</noscript>
+<script>'use strict'
+const $=id=>document.getElementById(id)
+const el=(tag,text,cl)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cl)n.className=cl;return n}
+const write=(id,value)=>{$(id).textContent=value}
+let hideTimer
+function toast(text){
+ clearTimeout(hideTimer)
+ write('message',text);$('message').hidden=false
+ hideTimer=setTimeout(()=>$('message').hidden=true,4200)
+}
+$('help').onclick=()=>$('guide').showModal()
+$('closeHelp').onclick=()=>$('guide').close()
+function save(blob,name){
+ const link=el('a'),url=URL.createObjectURL(blob)
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function csvCell(v){
+ let s=String(v??'')
+ if(typeof v==='string'&&/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/.test(s))s="'"+s
+ return '"'+s.replaceAll('"','""')+'"'
+}
+function csv(rows,file){const data=rows.map(row=>row.map(csvCell).join(',')).join('\r\n');save(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}),file)}
+function showResult(){if(matchMedia('(max-width:760px)').matches)$('result')?.scrollIntoView({block:'start',behavior:'auto'})}
+function pager(index,count,fn){
+ $('prev').disabled=index<=0;$('next').disabled=index+1>=count
+ $('prev').onclick=()=>{if(index>0)fn(index-1)}
+ $('next').onclick=()=>{if(index+1<count)fn(index+1)}
+}
+function alertError(msg){write('error',msg)}
+
+
+;
+'use strict'
+function cardRows(value,limit){
+ const lines=value.replace(/^\ufeff/,'').split(/\r\n?|\n/).filter(l=>l.trim())
+ if(!lines.length)throw Error('请先输入嘉宾姓名。')
+ if(lines.length>limit)throw Error('一次最多排 '+limit+' 位。请分批输入，名单不会被截断。')
+ return lines.map((line,i)=>{
+   const fields=line.split(/[\t,，]/).map(v=>v.trim())
+   if(fields.length>(limit>6?2:1))throw Error('第 '+(i+1)+' 行列数过多。请按提示输入。')
+   const [name,subtitle='']=fields
+   if(!name||Array.from(name).length>24||Array.from(subtitle).length>36)throw Error('第 '+(i+1)+' 行格式不合适。姓名需 1–24 字，单位最多 36 字。')
+   return {name,subtitle}
+ })
+}
+function sizeFor(value,preferred,space=0){
+ const n=Array.from(value).length
+ return Math.min(preferred,158/(Math.max(1,n)*(1.12+space)))
+}
+if(typeof module!=='undefined')module.exports={cardRows,sizeFor}
+
+;
+let sheetNo=0,total=0,example=true,guests=[]
+function textLine(tag,value,mm,spacing=0){
+ const node=el(tag,value)
+ node.style.fontSize=(sizeFor(value,mm,spacing)*100/210)+'cqw'
+ node.style.letterSpacing=spacing+'em'
+ if(spacing)node.style.paddingLeft=spacing+'em'
+ return node
+}
+function card(g){
+ const c=el('div',null,'ticket')
+ for(let i=0;i<2;i++){
+   const face=el('div',null,'face')
+   const gap=Array.from(g.name).length<=4?.15:.02
+   face.append(textLine('strong',g.name,Number($('size').value),gap))
+   if(g.subtitle)face.append(textLine('span',g.subtitle,5.4))
+   if($('event').value.trim())face.append(textLine('span',$('event').value.trim(),5.8,.05))
+   c.append(face)
+ }
+ return c
+}
+function layout(no){
+ sheetNo=Math.min(Math.max(0,no),Math.max(0,total-1))
+ const pages=$('sheets').children
+ for(let j=0;j<pages.length;j++)pages[j].classList.toggle('current',j===sheetNo)
+ $('paper').replaceChildren()
+ if(total)$('paper').append(pages[sheetNo].cloneNode(true))
+ write('page',total?(sheetNo+1)+' / '+total:'0 / 0')
+ pager(sheetNo,total,layout)
+}
+function clearPreview(message){
+ guests=[];total=0;$('sheets').replaceChildren()
+ $('print').disabled=true;if($('one'))$('one').disabled=true
+ write('count','');alertError(message);layout(0)
+}
+function renderCards(){
+ try{guests=cardRows($('names').value,$('theme')?300:6)}
+ catch(e){clearPreview(e.message);return}
+ alertError('')
+ total=Math.ceil(guests.length/2)
+ const frag=document.createDocumentFragment()
+ for(let j=0;j<total;j++){
+   const sheet=el('article',null,'sheet '+($('theme')?.value||'wine'))
+   for(const g of guests.slice(2*j,2*j+2))sheet.append(card(g))
+   frag.append(sheet)
+ }
+ $('sheets').replaceChildren(frag)
+ $('print').disabled=false;if($('one'))$('one').disabled=false
+ write('count',(example?'示例数据　':'')+guests.length+' 位 · '+total+' 页')
+ layout(sheetNo)
+}
+for(const id of ['names','event','size'])$(id).oninput=()=>{if(id==='names'){example=false;sheetNo=0}renderCards()}
+function printCards(single){
+ if(!guests.length)return
+ document.body.classList.toggle('justOne',single)
+ try{window.print()}catch{alertError('当前浏览器无法打印，请使用桌面版 Chrome。')}
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('justOne'))
+$('print').onclick=()=>printCards(false)
+renderCards()
+
+;
+</script><script>document.getElementById('copyPublic').onclick=async()=>{
+    try{await navigator.clipboard.writeText('https://jn-growth.github.io/tentcard-print/');toast('已复制工具网址，不含输入内容。')}
+    catch{const input=document.getElementById('linkFallback');input.hidden=false;input.select();toast('请手动复制已选中的网址。')}
+  }</script><script>if(location.origin+location.pathname.replace(/index\.html$/,'')==='https://jn-growth.github.io/tentcard-print/')document.getElementById('contribute').hidden=false</script></body></html>
