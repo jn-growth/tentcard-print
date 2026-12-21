@@ -75,7 +75,20 @@ dialog h2{font-size:1.4rem}dialog button.main{width:100%;margin-top:10px}
  .sheet:last-child{break-after:auto}.ticket{border-width:.28mm}.face:first-child{border-top-width:.22mm}
  body.justOne .sheet:not(.current){display:none}body.justOne .current{break-after:auto}
 }
-</style><link rel="canonical" href="https://jn-growth.github.io/tentcard-print/">
+
+#authorDialog{width:min(440px,92vw);max-height:85vh;overflow:auto;padding:23px;color:#132542;border:1px solid #cdd9ed;border-radius:14px;background:white;box-shadow:0 16px 65px #0e204145;text-align:left}
+#authorDialog::backdrop{background:#112a485c}
+#authorDialog h2{color:#132542;font-size:21px;font-weight:750;line-height:1.5;margin:0}
+#authorDialog p{margin:.78em 0;font-size:15px;line-height:1.65;color:#445573}
+#authorDialog a{display:block;font-size:15px;color:#1445bc;text-decoration:underline;padding:8px 0;line-height:1.6;width:100%}
+#authorDialog button{width:100%;margin:14px 0 0;padding:12px;border:0;border-radius:8px;color:white;background:#19385a;text-align:center;cursor:pointer;justify-content:center;min-height:44px;font-weight:650}
+@media print{#authorDialog,#authorOpen{display:none!important}}
+
+ header .navActions{display:flex;align-items:center;gap:8px;white-space:nowrap}
+ header .plain{padding:.3em .4em;font-size:15px}
+ @media(max-width:510px){header .plain{font-size:13px;padding:.15em}header .navActions{gap:6px}header .brand{font-size:17px;gap:5px}header .brand svg{width:20px}header{padding-inline:12px;gap:6px}}
+ @media(max-width:350px){header .brand{font-size:16px}header .brand svg{display:none}}
+ </style><link rel="canonical" href="https://jn-growth.github.io/tentcard-print/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="席签 · 会议桌牌批量制作，A4 对折姓名牌打印">
 <meta property="og:description" content="粘贴最多 6 个姓名，预览正反向折叠桌牌，打印或另存 A4 PDF。">
@@ -83,7 +96,7 @@ dialog h2{font-size:1.4rem}dialog button.main{width:100%;margin-top:10px}
 <meta property="og:url" content="https://jn-growth.github.io/tentcard-print/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"席签","url":"https://jn-growth.github.io/tentcard-print/","description":"粘贴最多 6 个姓名，预览正反向折叠桌牌，打印或另存 A4 PDF。","inLanguage":"zh-CN","isAccessibleForFree":true,"operatingSystem":"Any","applicationCategory":"UtilitiesApplication"}</script></head>
-<body><header><h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 18 5-15 14 2-5 15zM21 5l2 13-6-1"/></svg>席签</h1><button class="plain" id="help">使用说明</button></header>
+<body><header><h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 18 5-15 14 2-5 15zM21 5l2 13-6-1"/></svg>席签</h1><div class="navActions"><button class="plain" id="help">使用说明</button><button class="plain" type="button" id="authorOpen" aria-haspopup="dialog" aria-controls="authorDialog">联系作者</button></div></header>
 <main>
 <aside>
 <div><label for="names">嘉宾名单</label><textarea id="names" rows="6" maxlength="30000" placeholder="每行一位嘉宾" spellcheck="false">林知夏
@@ -107,12 +120,12 @@ dialog h2{font-size:1.4rem}dialog button.main{width:100%;margin-top:10px}
 <div class="pages"><button id="prev" aria-label="上一页">‹</button><strong id="page" aria-live="polite"></strong><button id="next" aria-label="下一页">›</button></div>
 </section></main><footer class="noprint" style="padding:22px var(--gap) 34px;background:white;border-top:1px solid var(--rule)">
  <div style="max-width:900px;margin:auto"><h2 style="font-size:1.18rem">怎样用一张 A4 纸做两张对折桌牌？</h2><p style="line-height:1.8;margin:.7em 0;color:#435471">每行粘贴一个名字。选择 A4 纵向、单面、100% 缩放，关闭页眉页脚，剪下两张桌牌后沿虚线对折。每张展开约 188 × 132 毫米。预览里上半部分倒置，折好后两边都能读。</p>
- <div class="tools"><button id="copyPublic">复制工具网址</button><a class="howlink" rel="noopener noreferrer" target="_blank" href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE">反馈需求 ↗</a></div>
- <p class="hint">分享链接不含输入内容。GitHub 反馈公开可见，请勿附带个人信息。</p><input id="linkFallback" aria-label="工具网址" readonly hidden value="https://jn-growth.github.io/tentcard-print/"></div></footer><div id="sheets" aria-hidden="true"></div>
+ <div class="tools"><button id="copyPublic">复制工具网址</button><a class="howlink" rel="noopener noreferrer" target="_blank" href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE">联系作者 ↗</a></div>
+ <p class="hint">分享链接不含输入内容。需要登录 GitHub，留言公开。请勿附带个人信息。</p><input id="linkFallback" aria-label="工具网址" readonly hidden value="https://jn-growth.github.io/tentcard-print/"></div></footer><div id="sheets" aria-hidden="true"></div>
 
 <dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">席签 · 使用说明</h2><p>名单每行一人。活动名称可留空，长姓名会自动缩小。请先在预览中检查姓名、顺序和当前电脑的中文字体。</p><p>点击打印桌牌，选择 A4 纵向，边距设为无，关闭页眉页脚。先按实际大小 100% 单面试印一张，也可选择另存为 PDF。</p><p>一张 A4 最多印两个桌牌，每个展开约 188 × 132 毫米。沿外框裁切，顺中间虚线对折，文字朝外。上半部分倒置是为了折后两边都能读。建议用厚纸。</p>
 <p>本机处理，关闭或刷新页面会清空当前输入。需要保留结果请先导出或记录。</p>
-<p class="hint" id="contribute" hidden><a class="howlink" href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE" target="_blank" rel="noopener noreferrer">在 GitHub 反馈需求 ↗</a>　反馈将公开，请勿附上真实名单、图片或联系方式。</p><button class="main" id="closeHelp">知道了</button></dialog>
+<p class="hint" id="contribute" hidden><a class="howlink" href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%BB%BA%E8%AE%AE" target="_blank" rel="noopener noreferrer">联系作者（登录 GitHub 后公开留言）↗</a>　反馈将公开，请勿附上真实名单、图片或联系方式。</p><button class="main" id="closeHelp">知道了</button></dialog>
 <div id="message" hidden role="status"></div><noscript>请启用 JavaScript 后使用。</noscript>
 <script>'use strict'
 const $=id=>document.getElementById(id)
@@ -231,4 +244,14 @@ renderCards()
 </script><script>document.getElementById('copyPublic').onclick=async()=>{
     try{await navigator.clipboard.writeText('https://jn-growth.github.io/tentcard-print/');toast('已复制工具网址，不含输入内容。')}
     catch{const input=document.getElementById('linkFallback');input.hidden=false;input.select();toast('请手动复制已选中的网址。')}
-  }</script><script>if(location.origin+location.pathname.replace(/index\.html$/,'')==='https://jn-growth.github.io/tentcard-print/')document.getElementById('contribute').hidden=false</script></body></html>
+  }</script><script>if(location.origin+location.pathname.replace(/index\.html$/,'')==='https://jn-growth.github.io/tentcard-print/')document.getElementById('contribute').hidden=false</script><dialog id="authorDialog" aria-label="联系作者"><h2>席签 · 联系作者</h2>
+ <p>登录 GitHub 后可以公开提问。请用示例数据描述问题，之后可在同一条留言下查看回复。</p>
+ <p>不要上传原图、名单、订单截图、手机号或其他个人信息。</p>
+ <a href="https://github.com/jn-growth/tentcard-print/issues/new?title=%E5%B8%AD%E7%AD%BE%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88" target="_blank" rel="noopener noreferrer">在 GitHub 公开留言 ↗</a><a href="https://github.com/jn-growth/tentcard-print/issues" target="_blank" rel="noopener noreferrer">查看已有问题 ↗</a>
+ <button id="authorClose" type="button">关闭</button></dialog>
+ <script>(()=>{
+ const popup=document.getElementById('authorDialog')
+ popup.addEventListener('keydown',e=>e.stopPropagation())
+ document.getElementById('authorOpen').onclick=()=>{popup.setAttribute('aria-label',document.documentElement.lang==='en'?'Contact author':'联系作者');popup.showModal()}
+ document.getElementById('authorClose').onclick=()=>popup.close()
+ })()</script></body></html>
